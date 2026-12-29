@@ -467,6 +467,19 @@
     .svc-btn{width:100%;justify-content:center;}
     .svc-body-inner{margin:0 20px;}
   }
+  @media(min-width:900px){
+    .svc-list{max-width:none;gap:14px;}
+    .svc-head{padding:30px 12px 30px 36px;gap:24px;}
+    .svc-name{font-size:clamp(20px,1.7vw,24px);}
+    .svc-line{font-size:16px;}
+    .svc-chev{width:40px;height:40px;}
+    .svc-actions{width:320px;padding:0 36px 0 12px;}
+    .svc-btn{min-height:54px;font-size:13px;}
+    .svc-body-inner{margin:0 36px;padding-bottom:34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;align-items:start;}
+    .svc-body-inner > .svc-desc,.svc-body-inner > .svc-note,.svc-body-inner > .price-quiz-link{grid-column:1;}
+    .svc-body-inner > .price-list{grid-column:2;grid-row:1 / span 4;margin-top:-9px;}
+    .svc-desc{font-size:15.5px;}
+  }
   @media(prefers-reduced-motion:reduce){.svc-body,.svc-chev{transition:none;}}
 
   /* ===== PRICING ===== */
