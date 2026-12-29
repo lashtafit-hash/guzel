@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест: Какой тип блога тебе подходит? — Гузель Усманова</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:      #0a0910;
+    --card:    #141019;
+    --yellow:  #e8578d;
+    --yellow2: #ff7aad;
+    --white:   #f7f2f4;
+    --grey:    #a89aa4;
+    --border:  rgba(232,87,141,0.18);
+    --border2: rgba(232,87,141,0.4);
+    --dark-on-accent: #180810;
+    --rad:     16px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'Manrope',sans-serif;
+    background:var(--bg);
+    color:var(--white);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  body::after {
+    content:'';
+    position:fixed;
+    bottom:-150px; right:-150px;
+    width:480px; height:480px;
+    background:radial-gradient(circle, rgba(232,87,141,0.18) 0%, transparent 65%);
+    pointer-events:none; z-index:0;
+  }
+  .container { max-width:640px; margin:0 auto; padding:0 20px 60px; position:relative; z-index:1; }
+
+  /* HEADER */
+  .header { padding:48px 0 36px; text-align:center; animation:fadeUp 0.7s ease both; }
+  .handle { font-size:11px; font-weight:700; letter-spacing:3px; color:var(--grey); text-transform:uppercase; margin-bottom:20px; }
+  .header h1 { font-family:'Unbounded',sans-serif; font-weight:800; font-size:clamp(20px,5.5vw,32px); line-height:1.2; color:var(--yellow); text-transform:uppercase; margin-bottom:14px; letter-spacing:0.5px; }
+  .header-sub { font-size:14px; color:var(--grey); line-height:1.7; max-width:460px; margin:0 auto 28px; }
+  .stats { display:flex; justify-content:center; border:1px solid var(--border); border-radius:var(--rad); overflow:hidden; max-width:340px; margin:0 auto; }
+  .stat { flex:1; padding:14px 10px; text-align:center; border-right:1px solid var(--border); }
+  .stat:last-child { border-right:none; }
+  .stat-n { display:block; font-family:'Unbounded',sans-serif; font-weight:800; font-size:20px; color:var(--yellow); }
+  .stat-l { display:block; font-size:10px; color:var(--grey); text-transform:uppercase; letter-spacing:1.5px; margin-top:2px; }
+
+  /* CARD BASE */
+  .card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--rad);
+    padding:32px 28px;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:var(--yellow); opacity:0.55; }
+
+  /* START */
+  .start-card { text-align:center; padding:48px 32px; }
+  .start-card::before { opacity:1; }
+  .start-title { font-family:'Unbounded',sans-serif; font-weight:700; font-size:17px; color:var(--white); text-transform:uppercase; margin-bottom:12px; letter-spacing:0.5px; }
+  .start-desc { font-size:14px; color:var(--grey); line-height:1.7; margin-bottom:32px; }
+
+  /* PROGRESS */
+  .progress-wrap { margin-bottom:20px; animation:fadeUp 0.5s ease both; }
+  .progress-top { display:flex; justify-content:space-between; margin-bottom:8px; }
+  .progress-label { font-size:10px; font-weight:800; color:var(--grey); text-transform:uppercase; letter-spacing:1.5px; }
+  .progress-pct { font-family:'Unbounded',sans-serif; font-weight:700; font-size:12px; color:var(--yellow); }
+  .progress-bar { height:2px; background:rgba(255,255,255,0.07); border-radius:99px; overflow:hidden; }
+  .progress-fill { height:100%; background:var(--yellow); border-radius:99px; transition:width 0.4s cubic-bezier(0.4,0,0.2,1); box-shadow:0 0 6px rgba(232,87,141,0.5); }
+
+  /* QUESTION */
+  .q-wrap { margin-bottom:14px; animation:fadeUp 0.4s ease both; }
+  .q-num { font-size:10px; font-weight:800; letter-spacing:3px; text-transform:uppercase; color:var(--yellow); margin-bottom:10px; opacity:0.75; }
+  .q-text { font-family:'Unbounded',sans-serif; font-weight:700; font-size:clamp(15px,3.5vw,19px); color:var(--white); text-transform:uppercase; line-height:1.35; margin-bottom:22px; letter-spacing:0.3px; }
+  .options { display:flex; flex-direction:column; gap:7px; }
+  .option { display:flex; align-items:flex-start; gap:12px; padding:13px 15px; border:1px solid rgba(255,255,255,0.07); border-radius:var(--rad); cursor:pointer; transition:all 0.2s ease; background:rgba(255,255,255,0.02); user-select:none; }
+  .option:hover { border-color:rgba(232,87,141,0.35); background:rgba(232,87,141,0.04); }
+  .option.selected { border-color:var(--yellow); background:rgba(232,87,141,0.08); }
+  .opt-box { width:17px; height:17px; border:1.5px solid rgba(255,255,255,0.2); border-radius:2px; flex-shrink:0; margin-top:1px; display:flex; align-items:center; justify-content:center; transition:all 0.2s; }
+  .option.selected .opt-box { background:var(--yellow); border-color:var(--yellow); }
+  .option.selected .opt-box::after { content:''; width:4px; height:8px; border:2px solid var(--dark-on-accent); border-top:none; border-left:none; transform:rotate(45deg) translateY(-1px); display:block; }
+  .opt-text { font-size:13px; line-height:1.55; color:var(--grey); font-weight:500; transition:color 0.2s; }
+  .option.selected .opt-text, .option:hover .opt-text { color:var(--white); }
+
+  /* BUTTONS */
+  .btn-row { display:flex; gap:10px; animation:fadeUp 0.5s 0.1s ease both; }
+  .btn { padding:14px 22px; border-radius:999px; border:none; cursor:pointer; font-family:'Manrope',sans-serif; font-size:11px; font-weight:800; letter-spacing:2px; text-transform:uppercase; transition:all 0.2s ease; }
+  .btn-primary { flex:1; background:var(--yellow); color:var(--dark-on-accent); }
+  .btn-primary:hover:not(:disabled) { background:var(--yellow2); transform:translateY(-1px); }
+  .btn-primary:disabled { opacity:0.3; cursor:not-allowed; }
+  .btn-back { background:rgba(255,255,255,0.04); color:var(--grey); border:1px solid rgba(255,255,255,0.1); flex:0 0 auto; font-size:16px; letter-spacing:0; padding:14px 18px; }
+  .btn-back:hover { background:rgba(255,255,255,0.09); color:var(--white); }
+
+  /* RESULT HEADER */
+  .res-hdr { margin-bottom:14px; animation:fadeUp 0.5s ease both; }
+  .res-tag { font-size:10px; font-weight:800; letter-spacing:3px; text-transform:uppercase; color:var(--yellow); margin-bottom:12px; opacity:0.75; }
+  .res-title { font-family:'Unbounded',sans-serif; font-weight:800; font-size:clamp(17px,4vw,22px); color:var(--yellow); text-transform:uppercase; line-height:1.25; margin-bottom:10px; letter-spacing:0.3px; }
+  .res-sub { font-size:13px; color:var(--grey); line-height:1.7; }
+
+  /* FORMATS */
+  .formats { display:flex; flex-direction:column; gap:10px; margin-bottom:14px; }
+  .fmt { animation:fadeUp 0.5s ease both; }
+  .fmt:nth-child(2) { animation-delay:0.08s; }
+  .fmt:nth-child(3) { animation-delay:0.16s; }
+  .fmt-top { display:flex; align-items:center; gap:10px; margin-bottom:9px; }
+  .fmt-n { font-family:'Unbounded',sans-serif; font-weight:700; font-size:12px; color:var(--yellow); background:rgba(232,87,141,0.1); border:1px solid rgba(232,87,141,0.22); width:26px; height:26px; border-radius:2px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .fmt-name { font-family:'Unbounded',sans-serif; font-weight:700; font-size:12px; color:var(--yellow); text-transform:uppercase; letter-spacing:0.5px; }
+  .fmt-desc { font-size:13px; color:var(--grey); line-height:1.6; margin-bottom:9px; }
+  .fmt-ex { list-style:none; margin-bottom:12px; border-left:2px solid rgba(232,87,141,0.28); padding-left:11px; }
+  .fmt-ex li { font-size:12px; color:#8f838d; padding:3px 0; line-height:1.5; }
+  .fmt-bot { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:7px; padding-top:11px; border-top:1px solid rgba(255,255,255,0.05); }
+  .fmt-price { font-size:12px; font-weight:700; color:var(--grey); letter-spacing:0.5px; }
+  .fmt-income { font-size:12px; font-weight:800; color:var(--yellow); font-family:'Unbounded',sans-serif; }
+
+  /* CTA */
+  .cta { animation:fadeUp 0.5s 0.25s ease both; }
+  .cta::before { opacity:1; background:linear-gradient(90deg, var(--yellow), var(--yellow2), var(--yellow)); height:3px; }
+  .cta-label { font-size:10px; font-weight:800; letter-spacing:3px; text-transform:uppercase; color:var(--yellow); margin-bottom:12px; opacity:0.75; }
+  .cta-list { list-style:none; margin-bottom:20px; }
+  .cta-list li { font-size:13px; color:var(--grey); padding:6px 0 6px 18px; position:relative; line-height:1.55; border-bottom:1px solid rgba(255,255,255,0.04); }
+  .cta-list li:last-child { border-bottom:none; }
+  .cta-list li::before { content:''; position:absolute; left:0; top:13px; width:7px; height:2px; background:var(--yellow); }
+  .price-row { display:flex; align-items:baseline; gap:12px; margin-bottom:18px; }
+  .price-new { font-family:'Unbounded',sans-serif; font-weight:800; font-size:30px; color:var(--yellow); }
+  .price-old { font-size:15px; color:#5c525c; text-decoration:line-through; }
+  .price-badge { font-size:11px; font-weight:800; color:var(--dark-on-accent); background:var(--yellow); padding:3px 7px; border-radius:2px; letter-spacing:0.5px; }
+  .spots { display:flex; align-items:center; gap:7px; margin-bottom:18px; font-size:11px; font-weight:800; color:#c04a2a; text-transform:uppercase; letter-spacing:1.5px; }
+  .spots-dot { width:6px; height:6px; background:#c04a2a; border-radius:50%; animation:blink 1.4s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.25} }
+  .btn-cta { display:block; width:100%; padding:17px 22px; background:var(--yellow); color:var(--dark-on-accent); border:none; border-radius:999px; font-family:'Unbounded',sans-serif; font-size:13px; letter-spacing:1px; text-transform:uppercase; cursor:pointer; transition:all 0.2s ease; text-decoration:none; text-align:center; margin-bottom:12px; }
+  .btn-cta:hover { background:var(--yellow2); transform:translateY(-2px); box-shadow:0 8px 24px rgba(232,87,141,0.22); }
+  .cta-note { font-size:12px; color:#6b606a; text-align:center; line-height:1.6; }
+  .cta-note strong { color:var(--grey); }
+
+  .reset-wrap { text-align:center; margin-top:18px; animation:fadeUp 0.5s 0.35s ease both; }
+  .btn-reset { background:none; border:1px solid rgba(255,255,255,0.09); color:var(--grey); font-family:'Manrope',sans-serif; font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:10px 18px; border-radius:999px; cursor:pointer; transition:all 0.2s; }
+  .btn-reset:hover { border-color:rgba(255,255,255,0.22); color:var(--white); }
+
+  .footer { text-align:center; padding-top:28px; font-size:10px; color:#4a424c; letter-spacing:1.5px; text-transform:uppercase; }
+  .footer-legal { margin-top:10px; letter-spacing:0.5px; }
+  .footer-legal a { color:#6b606a; text-decoration:underline; text-transform:none; font-size:11px; }
+  .footer-legal a:hover { color:var(--grey); }
+
+  .screen { display:none; }
+  .screen.active { display:block; animation:fadeUp 0.4s ease both; }
+
+  /* ── LEAD FORM ── */
+  .screen#screen-form { }
+  .form-card {
+    background:var(--card);border:1px solid var(--bdr2);
+    border-radius:var(--rad);padding:32px 24px;
+    position:relative;overflow:hidden;
+    animation:fadeUp 0.5s ease both;
+  }
+  .form-card::before {
+    content:'';position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--yellow),var(--yellow2),var(--yellow));
+  }
+  .form-tag { font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--yellow);opacity:.75;margin-bottom:12px; }
+  .form-title { font-family:'Unbounded',sans-serif; font-weight:800;font-size:clamp(17px,4vw,22px);color:var(--white);text-transform:uppercase;line-height:1.25;margin-bottom:8px;letter-spacing:.3px; }
+  .form-sub { font-size:13px;color:var(--grey);line-height:1.65;margin-bottom:24px; }
+  .form-group { display:flex;flex-direction:column;gap:10px;margin-bottom:20px; }
+  .form-input {
+    width:100%;padding:14px 16px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:var(--rad);
+    color:var(--white);font-family:'Manrope',sans-serif;font-size:14px;
+    outline:none;transition:border-color .2s;
+  }
+  .form-input::placeholder { color:var(--grey);opacity:.6; }
+  .form-input:focus { border-color:rgba(232,87,141,.45); }
+  .form-input.err { border-color:#e05555; }
+  .checkbox-wrap {
+    display:flex;align-items:flex-start;gap:12px;
+    padding:14px 16px;
+    background:rgba(255,255,255,.02);
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:var(--rad);cursor:pointer;
+  }
+  .checkbox-wrap input[type=checkbox] { display:none; }
+  .cb-box {
+    width:18px;height:18px;flex-shrink:0;margin-top:1px;
+    border:1.5px solid rgba(255,255,255,.22);border-radius:3px;
+    display:flex;align-items:center;justify-content:center;
+    transition:all .2s;background:transparent;
+  }
+  .cb-box.checked { background:var(--yellow);border-color:var(--yellow); }
+  .cb-box.checked::after { content:'';width:4px;height:8px;border:2px solid var(--dark-on-accent);border-top:none;border-left:none;transform:rotate(45deg) translateY(-1px);display:block; }
+  .cb-text { font-size:12px;color:var(--grey);line-height:1.55; }
+  .cb-text a { color:var(--yellow);text-decoration:underline; }
+  .form-err { font-size:12px;color:#e05555;margin-top:-6px;margin-bottom:4px;display:none; }
+  .form-err.show { display:block; }
+  .form-success {
+    text-align:center;padding:24px;
+    animation:fadeUp .4s ease both;
+  }
+  .form-success-ico { font-size:48px;margin-bottom:12px; }
+  .form-success-t { font-family:'Unbounded',sans-serif; font-weight:800;font-size:18px;color:var(--yellow);text-transform:uppercase;margin-bottom:8px; }
+  .form-success-d { font-size:13px;color:var(--grey);line-height:1.65; }
+  .skip-link { text-align:center;margin-top:14px; }
+  .skip-btn { background:none;border:none;color:var(--grey);font-family:'Manrope',sans-serif;font-size:12px;cursor:pointer;text-decoration:underline;opacity:.6; }
+  .skip-btn:hover { opacity:1;color:var(--white); }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+  @media(max-width:480px){
+    .card,.start-card{ padding:22px 18px; }
+    .btn-row{ flex-direction:column; }
+    .btn-back{ flex:1; text-align:center; }
+  }
+
+  .snap-list { list-style:none; margin:18px 0 0; }
+  .snap-list li { font-size:13px; color:var(--grey); padding:8px 0 8px 18px; position:relative; line-height:1.55; border-bottom:1px solid rgba(255,255,255,0.05); }
+  .snap-list li:last-child { border-bottom:none; }
+  .snap-list li::before { content:''; position:absolute; left:0; top:15px; width:7px; height:2px; background:var(--yellow); }
+  .res-art { margin-top:6px; }
+  .res-p { font-size:13px; color:var(--grey); line-height:1.7; margin:12px 0 0; }
+  .res-strong { color:var(--white,#fff); font-weight:700; }
+  .snap-list li b { color:#fff; font-weight:700; }
+  .snap-label { font-size:12px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:var(--grey); margin:22px 0 8px; }
+  .next-steps { display:flex; flex-direction:column; gap:10px; margin-top:6px; }
+
+  /* TOP BAR */
+  .top-bar { padding-top:20px; display:flex; align-items:center; justify-content:center; gap:18px; flex-wrap:wrap; }
+  .top-link { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--grey); text-decoration:none; }
+  .top-link:hover { color:var(--white); }
+  .top-link.ig { color:var(--yellow); font-weight:700; letter-spacing:0.3px; }
+  .top-link.ig:hover { color:var(--yellow2); }
+
+  /* CASE CARD */
+  .case-intro { font-size:13px; color:var(--grey); line-height:1.7; padding:2px 4px 16px; animation:fadeUp 0.45s ease both; }
+  .case-section { display:flex; flex-direction:column; gap:14px; margin-bottom:14px; }
+  .case-card { animation:fadeUp 0.5s 0.12s ease both; }
+  .case-tag { font-size:10px; font-weight:800; letter-spacing:3px; text-transform:uppercase; color:var(--yellow); margin-bottom:12px; opacity:0.75; }
+  .case-big { font-family:'Unbounded',sans-serif; font-weight:800; font-size:clamp(26px,7vw,34px); color:var(--yellow); line-height:1.1; word-break:break-word; }
+  .case-caption { font-size:12px; color:var(--grey); margin:6px 0 14px; letter-spacing:0.2px; }
+  .case-title { font-family:'Unbounded',sans-serif; font-weight:700; font-size:14px; color:var(--white); text-transform:uppercase; line-height:1.4; margin-bottom:12px; letter-spacing:0.2px; }
+  .case-text p { font-size:13px; color:var(--grey); line-height:1.7; margin-bottom:10px; }
+  .case-text p:last-child { margin-bottom:0; }
+  .case-stats { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 2px; }
+  .case-stat { flex:1 1 130px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); border-radius:10px; padding:10px 12px; }
+  .case-stat-v { font-family:'Unbounded',sans-serif; font-weight:800; font-size:14px; color:var(--yellow); word-break:break-word; }
+  .case-stat-l { font-size:10.5px; color:var(--grey); line-height:1.4; margin-top:3px; }
+  .case-quote { border-left:2px solid rgba(232,87,141,0.4); padding:2px 0 2px 14px; font-size:13px; font-style:italic; color:var(--white); line-height:1.6; margin-top:14px; }
+  .case-quote-attr { display:block; margin-top:6px; font-size:11px; font-style:normal; color:var(--grey); }
+  .case-channel-note { font-size:12px; color:var(--grey); text-align:center; margin:2px 0 18px; line-height:1.6; animation:fadeUp 0.5s 0.2s ease both; }
+  .case-channel-note a { color:var(--yellow); text-decoration:underline; }
+
+  /* NEXT STEPS BUTTONS */
+  .next-steps-card { margin-bottom:14px; animation:fadeUp 0.5s ease both; }
+  .guide-link { position:relative; display:flex; align-items:center; gap:14px; text-decoration:none; background:linear-gradient(135deg,var(--yellow),var(--yellow2)); color:var(--dark-on-accent); border-radius:16px; padding:18px 20px; margin-bottom:14px; overflow:hidden; animation:fadeUp 0.45s ease both, glowPulse 2.6s ease-in-out infinite; transition:transform .2s ease, box-shadow .2s ease; }
+  .guide-link:hover { transform:translateY(-2px) scale(1.01); box-shadow:0 12px 32px rgba(232,87,141,0.45); }
+  .guide-link::after { content:''; position:absolute; top:0; left:-60%; width:40%; height:100%; background:linear-gradient(115deg,transparent,rgba(255,255,255,0.55),transparent); transform:skewX(-20deg); animation:shine 3.2s ease-in-out infinite; }
+  .guide-link-badge { position:absolute; top:-8px; right:14px; background:var(--dark-on-accent); color:var(--yellow2); font-size:9px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; padding:4px 9px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,0.35); }
+  .guide-link-ico { font-size:26px; flex-shrink:0; }
+  .guide-link-txt { flex:1; min-width:0; }
+  .guide-link-tag { font-size:10px; font-weight:800; letter-spacing:2px; text-transform:uppercase; opacity:0.7; margin-bottom:4px; }
+  .guide-link-title { font-family:'Unbounded',sans-serif; font-weight:800; font-size:14px; line-height:1.35; }
+  .guide-link-arrow { font-size:20px; flex-shrink:0; }
+  @keyframes glowPulse { 0%,100% { box-shadow:0 6px 20px rgba(232,87,141,0.28); } 50% { box-shadow:0 8px 32px rgba(232,87,141,0.55); } }
+  @keyframes shine { 0% { left:-60%; } 45% { left:130%; } 100% { left:130%; } }
+  .btn-cta-outline { background:transparent; color:var(--white); border:1px solid var(--border2); box-shadow:none; }
+  .btn-cta-outline:hover { background:rgba(232,87,141,0.08); box-shadow:none; transform:none; }
+  .format-panel { max-height:0; overflow:hidden; transition:max-height .4s ease; }
+  .format-panel.open { max-height:900px; }
+  .format-list { list-style:none; margin:4px 0 16px; }
+  .format-list li { font-size:13px; color:var(--grey); padding:8px 0 8px 18px; position:relative; line-height:1.6; border-bottom:1px solid rgba(255,255,255,0.05); }
+  .format-list li:last-child { border-bottom:none; }
+  .format-list li::before { content:''; position:absolute; left:0; top:14px; width:7px; height:2px; background:var(--yellow); }
+
+  /* CASE ACCORDION */
+  .case-card { padding:0; overflow:hidden; }
+  .case-head { display:flex; align-items:center; gap:14px; width:100%; background:none; border:none; padding:24px 26px; cursor:pointer; text-align:left; font-family:inherit; color:inherit; }
+  .case-head-main { flex:1; min-width:0; }
+  .case-chev { flex-shrink:0; width:26px; height:26px; border-radius:50%; border:1px solid var(--border2); display:flex; align-items:center; justify-content:center; font-size:15px; color:var(--yellow); transition:transform .3s ease; }
+  .case-card.open .case-chev { transform:rotate(45deg); }
+  .case-head .case-tag { margin-bottom:6px; }
+  .case-head .case-big { font-size:clamp(20px,5.5vw,26px); margin:0; }
+  .case-head .case-caption { margin:4px 0 0; }
+  .case-head .case-head-title { font-family:'Unbounded',sans-serif; font-weight:700; font-size:13px; color:var(--white); text-transform:uppercase; line-height:1.4; }
+  .case-body-wrap { max-height:0; overflow:hidden; transition:max-height .4s ease; }
+  .case-card.open .case-body-wrap { max-height:1400px; }
+  .case-body-inner { padding:0 26px 26px; }
+  .case-body-inner .case-title { margin-top:0; }
+
+  /* LEAD FORM */
+  .lead-card { animation:fadeUp 0.5s ease both; margin-bottom:14px; }
+  .lead-sub { font-size:13px; color:var(--grey); line-height:1.65; margin-bottom:20px; }
+  .lead-note { font-size:11px; color:#6b606a; text-align:center; margin-top:4px; line-height:1.6; }
+</style>
+<body>
+<div class="container">
+
+  <div class="top-bar">
+    <a href="https://www.instagram.com/usma.life?stkn=MWpneHE3a2V0Mmw2Zw==" target="_blank" rel="noopener" class="top-link ig">📷 usma.life</a>
+  </div>
+
+  <!-- START -->
+  <div class="screen active" id="screen-start">
+    <div class="header">
+      <a href="https://www.instagram.com/usma.life?stkn=MWpneHE3a2V0Mmw2Zw==" target="_blank" rel="noopener" class="handle" style="text-decoration:none;">usma.life</a>
+      <h1>Какой ты блогер?</h1>
+      <p class="header-sub">Узнай за 2 минуты, какой формат блога тебе подходит и что тебе снимать.</p>
+      <div class="stats">
+        <div class="stat"><span class="stat-n">7</span><span class="stat-l">вопросов</span></div>
+        <div class="stat"><span class="stat-n">2 мин</span><span class="stat-l">времени</span></div>
+        <div class="stat"><span class="stat-n">3</span><span class="stat-l">формата</span></div>
+      </div>
+    </div>
+    <div class="card start-card">
+      <div class="start-title">Какой ты блогер?</div>
+      <p class="start-desc">Отвечай честно, как первое пришло в голову — не думай, какой ответ «правильный»</p>
+      <button class="btn btn-primary" onclick="startQuiz()" style="width:100%;max-width:300px;">Начать тест</button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="screen" id="screen-quiz">
+    <div style="height:32px"></div>
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span class="progress-label" id="progress-label">Вопрос 1 из 7</span>
+        <span class="progress-pct" id="progress-pct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="card q-wrap" id="q-card">
+      <div class="q-num" id="q-num">Вопрос 1</div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="q-options"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-back" id="btn-back" onclick="prevQ()">←</button>
+      <button class="btn btn-primary" id="btn-next" onclick="nextQ()" disabled>Далее</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="screen" id="screen-result">
+    <div style="height:32px"></div>
+    <div class="card res-hdr">
+      <div class="res-tag">Твой результат</div>
+      <div class="res-title" id="res-title"></div>
+      <div class="res-sub" id="res-sub"></div>
+      <div class="res-art" id="res-art"></div>
+    </div>
+
+    <div class="card next-steps-card">
+      <div class="cta-label">Продолжим в Telegram</div>
+      <div class="lead-sub">Разборы, кейсы и идеи для рилс — в канале «Снимай легко с Гузель».</div>
+      <a href="https://t.me/guzell_usmanova" target="_blank" rel="noopener" class="btn-cta" style="margin-bottom:0;">Вернуться в Telegram-канал</a>
+    </div>
+
+    <div class="reset-wrap">
+      <button class="btn-reset" onclick="resetQuiz()">Пройти тест заново</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    usma.life · Тест «Какой ты блогер?»
+    <div class="footer-legal">
+      <a href="oferta.html">Оферта</a> · <a href="privacy.html">Конфиденциальность</a> · <a href="consent.html">Согласие на ПДн</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const Qs=[
+  {id:1,text:"Представь, что тебе прямо сейчас захотелось снять Reels. О чём он будет?",opts:[
+    {t:"О том, что произошло в моей жизни, что меня зацепило, рассмешило или удивило. Мне хочется поделиться своими мыслями и эмоциями.",v:"A"},
+    {t:"О теме, в которой я разбираюсь. Хочется объяснить что-то полезное, показать пример или помочь человеку решить проблему.",v:"B"},
+    {t:"О своей личной истории или ситуации, из которой я могу сделать полезный вывод для других.",v:"V"}
+  ]},
+  {id:2,text:"Подруга приходит к тебе за советом. Как ты обычно отвечаешь?",opts:[
+    {t:"Начинаю вспоминать похожие ситуации из своей жизни, рассказываю, как сама поступила, что чувствовала и чем всё закончилось.",v:"A"},
+    {t:"Сразу начинаю разбираться в проблеме, задавать вопросы и предлагать конкретные решения.",v:"B"},
+    {t:"Рассказываю, как сама через это проходила, а потом объясняю, какие выводы сделала и что можно попробовать.",v:"V"}
+  ]},
+  {id:3,text:"Что тебе сложнее всего представить в своём будущем блоге?",opts:[
+    {t:"Что мне постоянно придётся чему-то учить, давать советы и доказывать, что я в чём-то разбираюсь.",v:"A"},
+    {t:"Что придётся регулярно рассказывать о себе, своей семье, отношениях и личных переживаниях.",v:"B"},
+    {t:"Что придётся выбрать что-то одно: либо рассказывать о своей жизни, либо показывать профессиональную сторону.",v:"V"}
+  ]},
+  {id:4,text:"О чём тебе было бы интересно рассказывать в блоге даже через несколько лет?",opts:[
+    {t:"О своей жизни, интересах, изменениях, событиях и взглядах. Мне нравится, что темы могут меняться вместе со мной.",v:"A"},
+    {t:"О конкретной теме, профессии или деле, в котором я хочу развиваться, разбираться глубже и делиться знаниями.",v:"B"},
+    {t:"О своей жизни и одновременно о деле, которым занимаюсь. Мне интересно показывать и личное, и профессиональное.",v:"V"}
+  ]},
+  {id:5,text:"Представь, что завтра тебе нужно снять Reels без подготовки. Как тебе будет проще?",opts:[
+    {t:"Включить камеру и рассказать историю, поделиться мыслями или снять то, что происходит вокруг меня.",v:"A"},
+    {t:"Взять знакомую тему и объяснить её по шагам, показать процесс или разобрать частую ошибку.",v:"B"},
+    {t:"Взять ситуацию из своей жизни и через неё объяснить какую-то мысль или поделиться опытом.",v:"V"}
+  ]},
+  {id:6,text:"Для чего тебе в первую очередь хочется вести блог?",opts:[
+    {t:"Хочу делиться своей жизнью, находить близких по духу людей, собирать аудиторию. В будущем интересно сотрудничать с брендами.",v:"A"},
+    {t:"Хочу привлекать клиентов, продавать свои услуги или продукты, развивать своё дело через блог.",v:"B"},
+    {t:"Хочу развивать личный бренд, чтобы людям были интересны и я сама, и то, чем я занимаюсь. И зарабатывать на этом.",v:"V"}
+  ]},
+  {id:7,text:"Представь, что твой блог уже вырос. Какие комментарии тебе было бы приятнее всего получать?",opts:[
+    {t:"«Обожаю за тобой наблюдать!», «У меня так же!», «Ты такая настоящая, будто давно тебя знаю».",v:"A"},
+    {t:"«Благодаря тебе разобралась!», «Сделала по твоей инструкции, получилось!», «Хочу к тебе на консультацию».",v:"B"},
+    {t:"«Мне нравится твой подход и то, как ты мыслишь», «Через твои истории многое поняла», «Хочу поработать именно с тобой».",v:"V"}
+  ]}
+];
+
+const ART_A=[
+  ["p","Но «лайф» сам по себе не тема блога."],
+  ["p","Например:"],
+  ["ul",[
+    "Тревел-блогер может показывать красивые пляжи и отели, а может фигачить в горы с рюкзаком или прыгать с тарзанки. Два разных блога, хотя оба про путешествия.",
+    "Мамский блог может быть про развитие ребёнка: занятия, игры, развивашки. А может быть про детское питание: рецепты, продукты, посуду, кормление.",
+    "Блог про похудение может быть про тренировки и питание, а может быть про принятие себя и отношения со своим телом."
+  ]],
+  ["p","У каждого из этих блогов своя аудитория. Люди должны понимать, что будут у тебя смотреть и зачем им подписываться."],
+  ["p","Для этого и нужна центральная тема блога."],
+  ["p","Это не значит, что другие темы снимать нельзя. Но если сегодня у тебя еда, завтра отношения, послезавтра астрология и всё это никак не связано между собой, человеку сложнее понять, зачем оставаться."],
+  ["h","Что снимать лайф-блогеру?"],
+  ["p","Всё, что происходит в твоей жизни и связано с темой блога. Вот что можно снимать:"],
+  ["ul",[
+    "всё, что происходит внутри этой темы: процесс, рутина, закулисье, детали;",
+    "свои действия: что делаешь, как делаешь, что получается, что нет;",
+    "свои реакции и мнения на события внутри темы;",
+    "бытовые ситуации через призму темы, а не просто «зафиксировала день»;",
+    "ошибки, провалы, неловкие моменты;",
+    "маленькие победы и изменения;",
+    "то, что вызывает узнавание у других людей с похожей жизнью;",
+    "то, что может быть интересно даже тем, кто этой темой не занимается, но любит смотреть на живую жизнь;",
+    "атмосферу: место, настроение, детали, звуки, кадры;",
+    "истории из своего опыта, связанные с темой;",
+    "свои привычки, ритуалы, странности внутри темы;",
+    "сравнения, подборки, находки, обзоры, если они относятся к теме;",
+    "ответы на частые вопросы, если они есть;",
+    "то, что хочется переслать или сохранить."
+  ]],
+  ["p","Например, если твой блог про переезд, вместо обычного видео «Мой день» можно снять Reels «3 вещи, к которым я так и не привыкла после переезда»."],
+  ["p","Лайф-блогеру не нужно снимать всё подряд. Выбирай то, что будет интересно другим. Иначе получится не блог, а видеонаблюдение за собственной кухней."],
+  ["h","А если хочешь зарабатывать на рекламе?"],
+  ["p","Тогда уже сейчас показывай, что умеешь интересно рассказывать о товарах и услугах. Что снимать:"],
+  ["ul",[
+    "Покупки, распаковки и находки.",
+    "Честные обзоры с плюсами и минусами.",
+    "Подборки: «Мои лучшие покупки», «Что больше не куплю», «Мой топ».",
+    "Сравнения дорогих и бюджетных товаров.",
+    "Вещи, которыми пользуешься каждый день: косметика, одежда, техника.",
+    "Кафе, магазины и другие места, куда ходишь.",
+    "Истории, в которых продукт появляется естественно.",
+    "Результаты использования товаров, если они есть."
+  ]],
+  ["p","Бренды смотрят на охваты, подписчиков, активность аудитории. Но им ещё нужно видеть, как ты показываешь продукты, умеешь ли заинтересовать зрителя и насколько тебе доверяют."],
+  ["p","Один из основных способов заработка лайф-блогера — реклама и сотрудничество с брендами. Не жди, пока тебе напишут с предложением рекламы. Снимай обзоры и показывай свои находки уже сейчас. Пусть в блоге будет видно, что ты умеешь делать."],
+  ["h","А как найти центральную тему блога, которая подойдёт именно тебе?"],
+  ["p","Тест показал, что тебе близок лайф-блог. Но он не знает, какая у тебя жизнь, через что ты прошла и о чём тебе самой хочется рассказывать."],
+  ["p","Например, ко мне на консультацию пришла Оля. Она собиралась вести блог про аптеку. Мы начали разговаривать, и выяснилось, что у неё есть совсем другая история, более интересная — она похудела на 59 кг с помощью резекции желудка. Её мы и сделали главной, ведь о похудении Ольга знает всё. Она завела блог с 0 и набрала 350+ подписчиков."],
+  ["p","Вот с такими запросами ко мне и приходят на консультацию. Мы разбираем твою ситуацию, находим центральную тему блога, определяем позиционирование и подбираем идеи Reels, которые подходят тебе. Чтобы после консультации ты понимала, о чём вести блог и что конкретно снимать."],
+];
+
+const ART_B=[
+  ["p","Здесь нужно определиться, что конкретно ты умеешь, кому помогаешь и с какой проблемой к тебе можно обратиться. Не чтец, жнец и на дуде игрец сразу во всех направлениях."],
+  ["p","Допустим, ты преподаватель скрипки. Занимаешься индивидуально, ведёшь группы или обучаешь онлайн. Тогда твой контент должен быть связан с этой деятельностью. Чтобы человек заходил в блог и понимал, чему ты можешь его научить и почему стоит обратиться именно к тебе."],
+  ["h","Что снимать эксперту?"],
+  ["p","Экспертные Reels должны помогать человеку узнавать свою проблему, видеть твой подход и понимать, чем ты можешь ему помочь. Вот что снимать:"],
+  ["ul",[
+    "<b>Проблемы клиентов:</b> конкретные ситуации, в которых человек узнаёт себя. Не абстрактное «нет уверенности», а «боишься назвать цену своей услуги».",
+    "<b>Свою услугу:</b> что ты делаешь, как проходит работа, кому она подходит и что человек получает.",
+    "<b>Страхи и сомнения клиентов:</b> «А вдруг не получится?», «Почему так дорого?», «А мне вообще подойдёт?».",
+    "<b>Процесс работы:</b> как проходят консультации, занятия, разборы, что происходит за кадром.",
+    "<b>Результаты клиентов:</b> кейсы, отзывы, до и после, конкретные изменения.",
+    "<b>Частые ошибки:</b> что люди делают не так и почему у них не получается.",
+    "<b>Своё мнение:</b> с чем ты не согласна в своей нише и почему.",
+    "<b>Мифы:</b> во что люди продолжают верить, хотя в твоей практике всё иначе.",
+    "<b>Ответы на вопросы,</b> которые тебе чаще всего задают клиенты.",
+    "<b>Сравнения:</b> два разных подхода к одной проблеме и чем они отличаются.",
+    "<b>Истории из практики:</b> с каким запросом пришёл клиент, что выяснилось во время работы.",
+    "<b>Свои ошибки и опыт:</b> через что ты сама прошла и какие выводы сделала.",
+    "<b>Наблюдения:</b> что ты постоянно замечаешь в работе с клиентами."
+  ]],
+  ["p","Например, если ты преподаватель скрипки, можно снимать, почему у новичков не получается чистый звук, какие ошибки они допускают при постановке рук, как проходят первые занятия и каких результатов достигают ученики. Здесь сразу понятно, чем ты занимаешься и с какими проблемами работаешь."],
+  ["h","Куда должен вести твой контент?"],
+  ["p","Вот тут у экспертов часто начинается какая-то херня. Они годами снимают полезные Reels, бесплатно раздают советы, объясняют сложные вещи. А потом удивляются, почему никто ничего не покупает."],
+  ["p","У каждого продающего Reels должна быть понятная следующая точка. Человек посмотрел видео, узнал свою проблему и может:"],
+  ["ul",[
+    "записаться на консультацию или другую услугу;",
+    "перейти к продукту;",
+    "получить бесплатный материал, который помогает разобраться с его проблемой;",
+    "подписаться, чтобы дальше знакомиться с твоим подходом."
+  ]],
+  ["p","Не обязательно продавать в каждом ролике. Но если ты хочешь получать клиентов из блога, одних полезных советов недостаточно."],
+  ["p","И ещё одна ошибка, которую я постоянно замечаю у экспертов. Они начинают говорить так, будто защищают диплом перед комиссией. Термины, сложные объяснения, профессиональные формулировки. А человек вообще не понимает, о чём речь."],
+  ["p","Ему не нужно знать, сколько книг ты прочитала. Ему нужно понять, можешь ли ты решить его проблему. Поэтому иногда один нормальный отзыв расскажет о тебе больше, чем десять абзацев про образование и стаж."],
+  ["h","Что важнее эксперту: просмотры или продажи?"],
+  ["p","Можно набрать 100 тысяч просмотров и не получить ни одного клиента. А можно с небольшого охвата получить несколько обращений."],
+  ["p","Поэтому эксперту нужно смотреть не только на просмотры, но и на то, сколько людей после контента переходят в профиль, интересуются услугами и покупают. Твоя задача — выстроить путь от знакомства с тобой до покупки."],
+  ["h","А если ты не понимаешь, как представить себя в блоге?"],
+  ["p","Ты можешь прекрасно разбираться в своей профессии, но вообще не понимать, о чём рассказывать, кроме полезных советов. Или у тебя несколько направлений, и ты не знаешь, какое сделать центральным."],
+  ["p","С этим я помогаю на индивидуальной консультации. Мы разбираем твой опыт, определяем центральную тему блога, позиционирование и подбираем идеи Reels под твои услуги. Чтобы человек заходил в твой блог и понимал, с чем к тебе обращаться."],
+];
+
+const ART_V=[
+  ["p","И вот здесь чаще всего начинается путаница."],
+  ["p","Люди думают, что смешанный блог — это когда сегодня ты снимаешь полезный Reels, завтра показываешь завтрак, послезавтра продаёшь консультацию, а потом выкладываешь кота."],
+  ["p","Но смысл смешанного блога немного другой. Личные истории, твои взгляды, характер и экспертность здесь связаны одной центральной темой. И ты сама можешь стать причиной, почему люди захотят подписаться, а потом обратиться к тебе за услугой."],
+  ["h","Как это работает?"],
+  ["p","Возьмём мой блог. Я снимаю танцы на кухне в леопардовых шортах. Но не потому, что собираюсь учить кого-то танцевать 😂"],
+  ["p","Для меня это история про то, как перестать стесняться себя, бояться осуждения и постоянно думать, что скажут другие. Я показываю, как сама через это прохожу. Как реагирую на хейт, разрешаю себе выглядеть глупо, пробую то, на что раньше не решалась."],
+  ["p","А ещё рассказываю про блогинг: как набрала 3 000 подписчиков с нуля за три месяца, какие Reels у меня сработали, какие ошибки совершала. И помогаю другим найти свою центральную тему блога и начать показывать себя так, как им самим хочется."],
+  ["p","При этом я почти не показываю детей, дом и бытовую жизнь. Потому что мне этого не хочется. Смешанный блог не обязывает выворачивать всю жизнь наружу."],
+  ["h","Что снимать в смешанном блоге?"],
+  ["p","Здесь особенно хорошо работают личные истории, которые связаны с твоей экспертной темой. Вот что можно снимать:"],
+  ["ul",[
+    "<b>Свой путь:</b> с чего начинала, какие трудности были, что изменилось.",
+    "<b>Личные истории:</b> ситуации из жизни, которые связаны с тем, чем ты занимаешься.",
+    "<b>Свои взгляды:</b> с чем не согласна, что считаешь неправильным в своей нише.",
+    "<b>Ошибки и провалы:</b> что сама делала не так и как теперь поступаешь.",
+    "<b>Результаты:</b> чего добилась сама и каких изменений достигли твои клиенты.",
+    "<b>Свои решения:</b> как применяешь в жизни то, чему учишь других.",
+    "<b>Реакции на события:</b> что тебя бесит, удивляет или вызывает желание поспорить.",
+    "<b>Истории клиентов:</b> с какими проблемами приходят и что вы разбираете в работе.",
+    "<b>Личные убеждения:</b> что ты раньше боялась говорить, а теперь спокойно рассказываешь.",
+    "<b>Привычки и особенности:</b> то, что показывает твой характер и помогает людям тебя запомнить.",
+    "<b>Мнения, отличающиеся от общепринятых:</b> если тебе действительно есть что сказать.",
+    "<b>Закулисье работы:</b> как ты готовишься, принимаешь решения, работаешь с клиентами."
+  ]],
+  ["p","Например, ты стилист и хочешь добавить в блог больше личного. Можно показывать свои повседневные образы, покупки, неудачные сочетания, рассказывать, почему перестала следовать каким-то модным правилам. А рядом с этим разбирать ошибки в гардеробе, показывать работу с клиентами и продавать свои услуги."],
+  ["p","Так люди видят и твою профессиональную сторону, и тебя как человека."],
+  ["h","Сколько должно быть личного, а сколько экспертного?"],
+  ["p","Здесь нет обязательной пропорции. У кого-то 70% личного и 30% экспертного. У кого-то наоборот."],
+  ["p","Например, в моём блоге больше лайфстайла. Но люди всё равно знают, что я занимаюсь блогингом, и приходят ко мне на консультации. Главное, чтобы темы сочетались между собой."],
+  ["p","Если ты ведёшь блог про питание маленьких детей и вдруг начинаешь обучать продажам без какой-либо связи с предыдущим контентом, подписчикам будет сложно понять, про что твой блог."],
+  ["p","А если ты нутрициолог и показываешь, как сама организуешь питание семьи, что покупаешь, как готовишь, какие ошибки допускаешь, личное вполне естественно сочетается с экспертностью."],
+  ["h","Как зарабатывать на смешанном блоге?"],
+  ["p","Ты можешь продавать свои услуги, консультации, обучение и другие продукты. А если у тебя заинтересованная аудитория, дополнительно сотрудничать с брендами."],
+  ["p","Личный контент помогает людям познакомиться с тобой, запомнить твой характер и взгляды. Экспертный показывает, что ты умеешь и с какими проблемами к тебе можно обратиться."],
+  ["p","Но рассчитывать, что люди сами догадаются о твоих услугах, не стоит. Рассказывай, чем занимаешься, показывай результаты работы и объясняй, как к тебе попасть."],
+  ["h","А как совместить личное и экспертное именно в твоём блоге?"],
+  ["p","Бывает, что экспертную тему ты уже нашла, но страшно показывать себя. Вдруг клиенты увидят, как ты танцуешь, шутишь или рассказываешь о своей жизни, и перестанут воспринимать тебя серьёзно? Или наоборот, тебе хочется вести лайфстайл, но совершенно непонятно, как через него продавать свои услуги."],
+  ["p","С такими запросами ко мне тоже приходят на консультации. Например, недавно ко мне обратилась стилист с 35 тысячами подписчиков. Она устала от постоянных обзоров одежды и дорогих съёмок. Хотела добавить в блог больше своей жизни, но сохранить экспертность. Мы разбирали, как совместить эти направления и подобрать более комфортный для неё формат контента."],
+  ["p","На консультации мы найдём твою центральную тему блога, разберём позиционирование и подберём идеи Reels, в которых личное и экспертное будут сочетаться. Чтобы тебе не приходилось постоянно выбирать между «хочу снимать то, что нравится» и «надо продавать свои услуги»."],
+];
+
+const R={
+  A:{
+    title:"ЛАЙФ-БЛОГЕР 🎬",
+    sub:"Тебе подходит формат, в котором ты делишься своей жизнью или какой-то её стороной. Похудение, путешествия, материнство, отношения, переезд. Неважно что. Главное, что это твоя жизнь и твой опыт.",
+    art:ART_A,
+    intro:"Твои истории, характер и взгляд на жизнь могут стать причиной, по которой люди захотят остаться в блоге. А опыт, которым ты делишься, — основой для собственного продукта.",
+    case:[
+      {
+        tag:"Кейс 1 · Гузель",
+        big:"30 000 ₽",
+        caption:"За неделю на своём мини-продукте",
+        title:"Показываю жизнь. Делюсь опытом. Продаю свой продукт.",
+        text:[
+          "В моём блоге есть танцы, личные истории, мысли и опыт, который может пригодиться другим. Мне важно оставаться собой — и при этом я создаю и продаю собственные продукты.",
+          "Один из моих мини-продуктов принёс 30 000 ₽ за неделю.",
+          "У тебя тоже могут быть знания и опыт, ценность которых ты пока не замечаешь. То, с чем ты уже разобралась, для другого человека может быть тем самым ответом, который он ищет.",
+          "Я веду блог про харизму, свободу и проявленность. Показываю себя и нахожу людей, которым это близко. Всё начинается с готовности дать другим увидеть тебя."
+        ],
+        stats:[{v:"2 915",l:"подписчиков в личном блоге"}]
+      },
+      {
+        tag:"Кейс 2 · История ученицы",
+        title:"«А тут ты с танцами, такая живая, весёлая».",
+        text:[
+          "Так одна из участниц описала знакомство со мной. Она увидела видео, оставила комментарий, мы разговорились — и она пришла на обучение.",
+          "До этого девушка боялась показывать себя. Даже создала отдельную страницу для первого Reels. А потом решилась перенести видео в основной аккаунт и обнаружила: никто её не осудил.",
+          "Личный контент помог ей найти меня. А после обучения она сама решилась выйти к своей аудитории."
+        ],
+        quote:{text:"«Но самое главное я показала миру себя, чего очень боялась»."}
+      },
+      {
+        tag:"Кейс 3 · Регулярные публикации",
+        title:"«Самое главное — получилось не слиться».",
+        text:[
+          "Участница челленджа каждый день выкладывала видео: то в пробном режиме, то на основной странице. В группе находились идеи, мотивация и поддержка, с которыми продолжать было легче.",
+          "В конце она написала, что идёт в следующий челлендж."
+        ],
+        quote:{text:"«Каждый день выкладывала видео то в пробный режим, то на основную страницу».",attr:"Участница челленджа Гузель"}
+      },
+      {
+        tag:"Кейс 4 · Первые разговорные Reels",
+        title:"Начала снимать. Начала выкладывать.",
+        text:[
+          "После челленджа участница рассказала, что её канал начал заполняться разговорными Reels. Появились толчок к действию и понимание, как делать видео лучше."
+        ],
+        quote:{text:"«Благодаря челленджу мой канал начал заполняться разговорными рилсами».",attr:"Участница челленджа Гузель, анонимно"}
+      }
+    ]
+  },
+  B:{
+    title:"ЭКСПЕРТ 🎓",
+    sub:"Тебе подходит экспертный блог. Ты уже продаёшь услуги или обучение либо только собираешься это делать. Даже если ты новичок и своего продукта пока нет.",
+    art:ART_B,
+    intro:"Твой опыт может стать основой для продаж услуг, собственного продукта или обучения. Посмотри, каких результатов мы достигали с клиентами — и какой из этих путей ближе тебе.",
+    case:[
+      {
+        tag:"Кейс 1 · Настя",
+        big:"110 000 ₽",
+        caption:"На мини-продукте через автоворонку",
+        title:"5–7 продаж в день. Без личного участия в каждой покупке.",
+        text:[
+          "Настя работала куратором в онлайн-школе и хотела развивать своё. Но продажи из блога были нестабильными, трафик — нерегулярным, а понятного пути клиента к покупке не было.",
+          "Вместе мы запустили мини-продукт через автоворонку. Результат — 110 000 ₽ и 5–7 продаж каждый день без её личного участия в продажах и без обратной связи по продукту.",
+          "Настя хотела хотя бы окупить работу со специалистом. А получила продукт, который продолжил продаваться через настроенную систему."
+        ],
+        quote:{text:"«Я рассчитывала за время обучения с тобой отбить стоимость твоей услуги, а получилось что я сделала такое вложение, которое приносит мне ежедневный доход на пассиве».",attr:"Настя"}
+      },
+      {
+        tag:"Кейс 2 · Ирина",
+        big:"1 100 000 ₽",
+        caption:"Оборот за ноябрь",
+        title:"За блогом — обращения, записи и реальные продажи.",
+        text:[
+          "Когда продаёшь услуги, хочется видеть в блоге будущих клиентов: людей, которые спрашивают, записываются и покупают.",
+          "В клиентском проекте Ирины оборот за ноябрь составил 1 100 000 ₽. А отдельная акция с 24 ноября по 15 декабря принесла 550 000 ₽ оборота и около 300 000 ₽ чистой прибыли.",
+          "Это тот уровень задач, с которым можно работать в блоге: как представить услугу, заинтересовать предложением и помочь человеку решиться на запись."
+        ],
+        stats:[{v:"550 000 ₽",l:"оборот по акции"},{v:"≈300 000 ₽",l:"чистая прибыль от акции, по оценке Ирины"}]
+      },
+      {
+        tag:"Кейс 3 · Бьюти-студия",
+        big:"253 800 ₽",
+        caption:"Выручка на третьем месяце работы",
+        title:"Начали с нового аккаунта. Дошли до полной записи.",
+        text:[
+          "Владелица сомневалась, стоит ли создавать отдельную страницу для новой студии. Боялась, что набирать аудиторию и клиентов с нуля придётся долго.",
+          "Мы выбрали отдельный аккаунт. В первый месяц выручка составила 87 875 ₽, во второй — 93 200 ₽, в третий — уже 253 800 ₽. Чистая прибыль на третьем месяце превысила 100 000 ₽.",
+          "Запись на коррекцию фигуры заполнилась настолько, что рекламу этого направления отключили."
+        ],
+        stats:[{v:"87 875 ₽ → 253 800 ₽",l:"рост выручки с первого до третьего месяца"},{v:"100 000+ ₽",l:"чистая прибыль на третьем месяце"}],
+        quote:{text:"«На третий месяц работы уже отключали рекламу по коррекции фигуры, т.к. был фулбукинг».",attr:"Клиентка"}
+      },
+      {
+        tag:"Кейс 4 · Две базы отдыха",
+        big:"60%",
+        caption:"Сезонных продаж — через Instagram",
+        title:"Аудитория выросла. Блог стал каналом продаж.",
+        text:[
+          "У владельцев «Дрим бей» и «Жемчужного берега» уже были два аккаунта. Но не хватало времени и профессиональных знаний, чтобы заниматься ими перед летним сезоном.",
+          "За три месяца нашей работы один аккаунт вырос примерно с 6 000 до 11 000 подписчиков, второй — с 7 000 до 14 000. По итогам сезона компания отметила: 60% продаж прошли через Instagram.",
+          "Гости получали быстрые ответы в директе, новые подписчики — приветствие и нужную информацию. Общение в блоге помогало людям разобраться в предложении и выбрать отдых."
+        ],
+        stats:[{v:"6 000 → 11 000",l:"подписчики первого аккаунта"},{v:"7 000 → 14 000",l:"подписчики второго аккаунта"},{v:"3 месяца",l:"совместная работа"}]
+      },
+      {
+        tag:"Кейс 5 · Гузель",
+        big:"30 000 ₽",
+        caption:"За неделю на своём мини-продукте",
+        title:"Я сама продаю то, что умею.",
+        text:[
+          "Я работаю с продуктами клиентов и запускаю собственные. Мой мини-продукт принёс 30 000 ₽ за неделю.",
+          "Поэтому, когда мы обсуждаем твою идею, её упаковку и продажу аудитории, я опираюсь и на работу с клиентами, и на собственный опыт автора."
+        ]
+      }
+    ]
+  },
+  V:{
+    title:"СМЕШАННЫЙ БЛОГ 🔥",
+    sub:"Тебе подходит формат, в котором можно показывать свою жизнь и одновременно развивать экспертность.",
+    art:ART_V,
+    intro:"Твой характер помогает людям почувствовать близость. Твой опыт — понять, в чём ты можешь им помочь. В таком блоге можно показывать жизнь, делиться знаниями и продавать свои услуги или продукты.",
+    case:[
+      {
+        tag:"Кейс 1 · Гузель",
+        big:"30 000 ₽",
+        caption:"На своём мини-продукте за неделю",
+        title:"Могу танцевать в кадре. Могу делиться опытом. Могу продавать.",
+        text:[
+          "В моём блоге есть и личное, и профессиональное. Одна из участниц впервые заметила меня в видео с танцами: оставила комментарий, мы разговорились — и она пришла на обучение.",
+          "А собственный мини-продукт принёс мне 30 000 ₽ за неделю.",
+          "Это разные примеры из моей практики: как люди знакомятся с автором через личный контент и как автор может зарабатывать на своём опыте."
+        ]
+      },
+      {
+        tag:"Кейс 2 · Настя",
+        big:"110 000 ₽",
+        caption:"На мини-продукте через автоворонку",
+        title:"5–7 продаж в день без личного участия в каждой покупке.",
+        text:[
+          "Настя хотела развивать свой продукт, но продажи из блога были нестабильными. Вместе мы запустили мини-продукт через автоворонку.",
+          "Результат — ежедневные продажи без её личного участия в каждой покупке и без обратной связи по продукту."
+        ],
+        quote:{text:"«Марафон сейчас без моего участия продается, все выстроено и это то, что я хотела»."}
+      },
+      {
+        tag:"Кейс 3 · Ирина",
+        big:"1 100 000 ₽",
+        caption:"Оборот за ноябрь",
+        title:"Когда за контентом стоит понятное предложение.",
+        text:[
+          "В клиентском проекте Ирины — обращения, запись на услуги и 1 100 000 ₽ оборота за ноябрь. В отдельном отчёте по акции — 550 000 ₽ оборота и около 300 000 ₽ чистой прибыли.",
+          "Если ты продаёшь услуги, в блоге важно дать людям возможность узнать тебя и понять, с какой задачей к тебе можно прийти."
+        ]
+      }
+    ]
+  }
+};
+
+let ans={},cur=0;
+
+function startQuiz(){
+  document.getElementById('screen-start').classList.remove('active');
+  document.getElementById('screen-quiz').classList.add('active');
+  render();
+}
+function render(){
+  const q=Qs[cur];
+  const pct=Math.round((cur/Qs.length)*100);
+  document.getElementById('progress-label').textContent=`Вопрос ${cur+1} из ${Qs.length}`;
+  document.getElementById('progress-pct').textContent=pct+'%';
+  document.getElementById('progress-fill').style.width=pct+'%';
+  document.getElementById('q-num').textContent=`Вопрос ${cur+1}`;
+  document.getElementById('q-text').textContent=q.text;
+  const el=document.getElementById('q-options');
+  el.innerHTML='';
+  q.opts.forEach(o=>{
+    const d=document.createElement('div');
+    d.className='option'+(ans[q.id]===o.v?' selected':'');
+    d.innerHTML=`<div class="opt-box"></div><div class="opt-text">${o.t}</div>`;
+    d.onclick=()=>{ans[q.id]=o.v;render();};
+    el.appendChild(d);
+  });
+  document.getElementById('btn-next').disabled=!ans[q.id];
+  document.getElementById('btn-back').style.display=cur===0?'none':'';
+  document.getElementById('btn-next').textContent=cur===Qs.length-1?'Узнать результат':'Далее';
+  const c=document.getElementById('q-card');
+  c.style.animation='none';c.offsetHeight;c.style.animation='fadeUp 0.35s ease both';
+}
+function nextQ(){
+  if(!ans[Qs[cur].id])return;
+  if(cur<Qs.length-1){cur++;render();}
+  else showResult();
+}
+function prevQ(){if(cur>0){cur--;render();}}
+function resetQuiz(){
+  ans={};cur=0;
+  document.getElementById('screen-result').classList.remove('active');
+  document.getElementById('screen-start').classList.add('active');
+  window.scrollTo({top:0});
+}
+
+function tally(){
+  const c={A:0,B:0,V:0};
+  Object.values(ans).forEach(v=>c[v]++);
+  if(c.V>=c.A&&c.V>=c.B)return 'V';
+  if(c.A===c.B)return 'V';
+  return c.A>c.B?'A':'B';
+}
+
+function showResult(){
+  document.getElementById('screen-quiz').classList.remove('active');
+  document.getElementById('screen-result').classList.add('active');
+  const key=tally();
+  const r=R[key];
+  currentResultTitle=r.title;
+  document.getElementById('res-title').textContent=r.title;
+  document.getElementById('res-sub').textContent=r.sub;
+  document.getElementById('res-art').innerHTML=r.art.map(b=>b[0]==='h'?`<div class="snap-label">${b[1]}</div>`:b[0]==='ul'?`<ul class="snap-list">${b[1].map(li=>`<li>${li}</li>`).join('')}</ul>`:b[0]==='strong'?`<p class="res-p res-strong">${b[1]}</p>`:`<p class="res-p">${b[1]}</p>`).join('');
+  if(document.activeElement)document.activeElement.blur();
+  const toTop=()=>{window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;};
+  toTop();
+  requestAnimationFrame(()=>{toTop();setTimeout(toTop,60);});
+}
+
+function toggleCase(i){
+  document.getElementById('case-'+i).classList.toggle('open');
+}
+
+function toggleFormat(){
+  document.getElementById('format-panel').classList.toggle('open');
+}
+
+let currentResultTitle='';
+</script>
+</body>
+</html>
